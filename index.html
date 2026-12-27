@@ -1,53 +1,62 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>R PHONE - Pricelist iPhone</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<title>R PHONE - Toko iPhone, cash & cicilan</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light;--bg:#eef0f5;--card:#fff;--ink:#141a2e;--mut:#646b80;--line:#dde0ea;--acc:#8a6a32;--btn:#141a2e;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1020;--card:#161c31;--ink:#eef0f7;--mut:#a0a7bd;--line:#2a3250;--acc:#e0bd7e;--btn:#e0bd7e;--on:#141a2e}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#1c1b2e;background:#f7f5ff;min-height:100vh}
-body:before{content:"";position:fixed;inset:-30%;z-index:-1;background:radial-gradient(circle at 25% 30%,#c9d6ff,transparent 35%),radial-gradient(circle at 75% 35%,#ffd6ec,transparent 35%),radial-gradient(circle at 50% 75%,#cff3ea,transparent 38%);animation:flow 12s ease-in-out infinite alternate}
-@keyframes flow{to{transform:translate(8%,6%) rotate(12deg)}}
-main{max-width:520px;margin:auto;padding:28px 16px 40px}
-h1{font-size:2rem;font-weight:800;text-align:center}
-.sub{text-align:center;color:#66647e;margin-bottom:22px}
-.item[hidden]{display:none!important}.item{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;font:inherit;color:inherit;background:#ffffffc4;border:1px solid #fff;border-radius:24px;padding:16px 18px;margin-bottom:12px;box-shadow:0 8px 24px #4a3f8a14;cursor:pointer;opacity:0;transform:translateY(30px);transition:opacity .6s,transform .5s cubic-bezier(.2,.9,.3,1.3)}
-.item.on{opacity:1;transform:none}
-.item:active{transform:scale(.96)}
-.item small{display:block;color:#66647e}
-.item b{font-weight:800}
-.go{width:36px;height:36px;border-radius:50%;background:#1c1b2e;color:#fff;display:grid;place-items:center;flex:none}
-dialog{width:100%;max-width:520px;max-height:90vh;margin:auto auto 0;border:0;border-radius:32px 32px 0 0;padding:22px 20px;color:inherit;background:#fff}
-dialog[open]{animation:up .45s cubic-bezier(.2,.9,.3,1.1)}
-@keyframes up{from{transform:translateY(100%)}}
-dialog::backdrop{background:#1c1b2e88;backdrop-filter:blur(6px)}
-.top{display:flex;justify-content:space-between;align-items:center}
-.pill{font:inherit;font-weight:600;border:0;border-radius:99px;padding:10px 16px;background:#f0eefb;color:#1c1b2e;cursor:pointer;transition:.25s}
-.pill.on{background:#1c1b2e;color:#fff}
+html{scroll-behavior:smooth}
+body{font:400 15px/1.55 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(circle at 90% 30%,#8a6a3222,transparent 40%),radial-gradient(circle at 0 70%,#4a63b522,transparent 45%),var(--bg);background-attachment:fixed}
+h1,h2,.logo,.price{font-family:Sora,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.logo{font-weight:800;font-size:1.15rem;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.88rem}
+header{margin-top:16px;border-radius:28px;padding:44px 24px;color:#fff;background:radial-gradient(circle at 85% 20%,#6d5a8f,transparent 45%),radial-gradient(circle at 70% 110%,#b08a4c,transparent 50%),linear-gradient(135deg,#0d1226,#23305c)}
+h1{font-size:clamp(1.8rem,6vw,3rem);line-height:1.15;max-width:15ch}
+header p{margin:12px 0 0;max-width:40ch;color:#d5d9ea}
+header a{display:inline-block;background:#fff;color:#141a2e;border-radius:99px;padding:12px 22px;font-weight:800;text-decoration:none}
+section{padding-top:34px;scroll-margin-top:60px}
+h2{font-size:1.3rem;margin-bottom:12px}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-h3{font-size:.9rem;margin-top:16px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin-top:8px;font-size:.88rem}
-dt{color:#66647e}dd{text-align:right;font-weight:600}
-.total{background:linear-gradient(135deg,#ecebff,#ffeaf5);border-radius:22px;padding:16px;text-align:center}
-.total b{display:block;font-size:1.6rem}
-#wa{display:block;text-align:center;margin-top:16px;padding:16px;border-radius:99px;background:linear-gradient(135deg,#128c4a,#0b6e5f);color:#fff;font-weight:800;text-decoration:none;box-shadow:0 10px 24px #128c4a55}
-
-body{background:#f5f5f7;color:#1d1d1f}
-body:before,body:after{display:none}
-section{padding-top:28px}
-section h2{font-size:1.1rem;margin-bottom:10px;text-align:center}
-.item,.box{background:#fff;border:0;border-radius:22px;box-shadow:0 2px 14px #0000000a}
-.box{padding:16px 18px;text-align:center}
-#map{background:#1d1d1f;color:#fff}
-dialog{color:#1d1d1f}
-footer{text-align:center;font-size:.75rem;color:#86868b;padding-top:32px}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-html:has(dialog[open]),body:has(dialog[open]){overflow:hidden}
-dialog{overscroll-behavior:contain}
-</style></head><body><main>
-<h1>R PHONE</h1><p class="sub"></p>
+.pill{font:600 .88rem Manrope,system-ui,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:9px 16px;cursor:pointer;text-decoration:none}
+.pill.on{background:var(--btn);color:var(--on);border-color:var(--btn)}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{font:inherit;color:inherit;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px 10px 14px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .2s}
+.item:hover,.item:focus-visible{border-color:var(--acc)}
+.item[hidden]{display:none}
+.pic{height:120px;border-radius:14px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;margin-bottom:8px}
+.no{font:800 3.2rem/1 Sora,system-ui,sans-serif}
+.var{font-weight:600}
+.langkah{list-style-position:inside;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.langkah li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;font-weight:600}
+.item b{font-weight:800}
+.item small{color:var(--mut);font-size:.78rem}
+.price{color:var(--acc);font-weight:800;font-size:1rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+footer{text-align:center;color:var(--mut);font-size:.8rem;padding:34px 0}
+dialog{width:100%;max-width:520px;max-height:85vh;max-height:85dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:auto auto 0;border:0;border-radius:28px 28px 0 0;padding:0 20px 24px;background:var(--card);color:var(--ink);overscroll-behavior:contain}
+dialog::backdrop{background:#0c1020aa;backdrop-filter:blur(5px)}
+html:has(dialog[open]){overflow:hidden}
+.top{position:sticky;top:0;z-index:1;background:var(--card);padding:18px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.total{border:1px solid var(--acc);border-radius:18px;padding:16px;text-align:center}
+.total b{display:block;font:800 1.6rem Sora,system-ui,sans-serif}
+h3{font-size:.95rem;margin-top:18px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;margin-top:8px;font-size:.88rem}
+dt{color:var(--mut)}dd{text-align:right;font-weight:600}
+#wa{display:block;text-align:center;margin-top:18px;padding:15px;border-radius:99px;background:#0f7a43;color:#fff;font-weight:800;text-decoration:none}
+@media(max-width:420px){nav a:not(.logo){font-size:.8rem}#list{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<nav><div class="wrap"><span class="logo">R PHONE</span><a href="#tentang">Tentang</a><a href="#alamat">Lokasi</a></div></nav>
+<main class="wrap">
+<header><h1>Ganti iPhone sekarang, bayarnya bisa dicicil</h1><p>Unit baru dan second iBox. Angsuran pertama dihitung sebagai DP.</p></header>
+<section><h2>Beli cuma 3 langkah</h2><ol class="langkah"><li>Pilih tipe iPhone yang kamu mau</li><li>Tentukan bayar cash atau cicilan</li><li>Checkout lewat WhatsApp</li></ol></section>
 <section id="harga"><div id="list"></div></section>
-<section id="tentang"><h2>Tentang R PHONE</h2><div class="box">R PHONE menjual iPhone baru dan second dengan pilihan cash atau cicilan. Silakan cek unit dan tanyakan kondisinya sebelum membeli.</div></section>
-<section id="alamat"><h2>Alamat & jam buka</h2><div class="box"><p id="al"></p><p id="jm"></p><p><a class="pill" id="map" target="_blank" style="display:inline-block;margin-top:10px;text-decoration:none">Buka Maps</a></p></div></section>
+<section class="info" id="tentang"><div class="box"><h2>Tentang R PHONE</h2>R PHONE menjual iPhone baru dan second dengan pilihan cash atau cicilan. Silakan cek unit dan tanyakan kondisinya sebelum membeli.</div>
+<div class="box" id="alamat"><h2>Alamat & jam buka</h2><p id="al"></p><p id="jm"></p><p style="margin-top:12px"><a class="pill" id="map" target="_blank">Buka Maps</a></p></div></section>
 <footer>© R PHONE</footer>
 </main>
 <dialog id="d">
@@ -94,11 +103,18 @@ const SPEK=[[6.1,"A12","12 MP",A],[5.8,"A12","12+12 MP",B],[6.5,"A12","12+12 MP"
 [6.1,"A15","12+12 MP",C],[6.7,"A15","12+12 MP",C],[6.1,"A16","48+12+12 MP",D],[6.7,"A16","48+12+12 MP",D],
 [6.1,"A16","48+12 MP",C],[6.7,"A16","48+12 MP",C],[6.1,"A17 Pro","48+12+12 MP",D],[6.7,"A17 Pro","48+12+12 MP",E]];
 /* ======================== */
+const WARNA = {XR:"#c2453a,#f08a5d",XS:"#8a6423,#d0a24c","11":"#5b3fa0,#a67bd6","12":"#1f4ea8,#4f93e0","13":"#14684f,#35a884","14":"#4b236f,#9a4fa8","15":"#1d4d63,#4f9fb0"};
+const ubin = nm => {
+  const [, seri, ...v] = nm.split(" ");
+  return `<span class="pic" style="background:linear-gradient(145deg,${WARNA[seri]})"><span class="no">${seri}</span><span class="var">${v.join(" ") || "iPhone"}</span></span>`;
+};
 const rp = n => "Rp" + (n*1000).toLocaleString("id-ID");
 let i = 0, k = 1, t = 0;
-list.innerHTML = HP.map((h,n) => `<button class="item" data-i="${n}"><span><b>${h[0]}</b><small>${h[1]||h[2] ? (h[1] ? "Baru & second" : "Second")+" · iBox · cicil mulai "+rp(Math.ceil((h[2]||h[1])/(n<18?6:12)))+"/bln" : "Tanya stok"}</small></span><span class="go">›</span></button>`).join("");
-const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("on")));
-document.querySelectorAll(".item").forEach(el => io.observe(el));
+const tenor = n => n<10 ? [6] : n<18 ? [6,9] : [3,6,9,12];   // XR-12: 6 | 13-14 Pro Max: 6,9
+list.innerHTML = HP.map((h,n) => {
+  const harga = h[2]||h[1], lama = Math.max(...tenor(n));
+  return `<button class="item" data-i="${n}">${ubin(h[0])}<b>${h[0]}</b><small>${h[1] ? "Baru & second" : "Second"} iBox</small><span class="price">${rp(Math.ceil(harga/lama))}/bln</span><small>DP sama, tenor ${lama} bulan</small></button>`;
+}).join("");
 const pills = (box, opts, cur, set) => {
   box.innerHTML = opts.map(o => `<button class="pill ${o[0]===cur?"on":""}" data-v="${o[0]}">${o[1]}</button>`).join("");
   box.onclick = e => { if (e.target.dataset.v !== undefined) { set(+e.target.dataset.v); draw(); } };
@@ -107,17 +123,18 @@ function draw(){
   const h = HP[i], s = SPEK[i], harga = h[k];
   nama.textContent = h[0];
   pills(ks, h[1] ? [[1,"Baru"],[2,"Second"]] : [[2,"Second"]], k, v => k = v);
-  pills(ts, i<18 ? [[0,"Cash"],[6,"6 bln"]] : [[0,"Cash"],[3,"3 bln"],[6,"6 bln"],[9,"9 bln"],[12,"12 bln"]], t, v => t = v);
-  const bayar = !harga ? "Stok kosong" : t ? rp(Math.ceil(harga/t)) + " /bulan" : rp(harga);
-  total.innerHTML = `<b>${bayar}</b>${harga && t ? "Harga "+rp(harga)+", "+t+" bulan" : "Harga cash"}`;
+  pills(ts, [[0,"Cash"],...tenor(i).map(n => [n,n+" bln"])], t, v => t = v);
+  const cicil = t ? rp(Math.ceil(harga/t)) : "";
+  const bayar = !harga ? "Stok kosong" : t ? "DP " + cicil + ", lalu " + (t-1) + "x " + cicil : rp(harga);
+  total.innerHTML = t ? `<b>${cicil}/bln</b>DP (cicilan pertama) ${cicil}, sisa ${t-1}x lagi<br>Harga ${rp(harga)}, tenor ${t} bulan` : `<b>${bayar}</b>Harga cash`;
   const no15 = i < 18;
   spek.innerHTML = [["Keterangan",k===1 ? "Resmi iBox" : "Second ex iBox"],["Layar",s[0]+" inci"],["Chip",s[1]],["Kamera belakang",s[2]],["Kapasitas",s[3]],["Port",no15?"Lightning":"USB-C"],["Jaringan",i<6?"4G":"5G"]].map(x => `<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("");
   wa.href = `https://wa.me/${6285602676858}?text=` + encodeURIComponent(`Halo R PHONE, saya mau checkout:\n${h[0]} (${k===1?"Baru":"Second"}, iBox)\nPembayaran: ${t ? "cicilan "+t+" bulan" : "cash"}\n${bayar}`);
 }
-list.onclick = e => { const el = e.target.closest(".item"); if (!el) return; i = +el.dataset.i; k = HP[i][1] ? 1 : 2; t = 0; draw(); d.showModal(); };
+list.onclick = e => { const el = e.target.closest(".item"); if (!el) return; i = +el.dataset.i; k = HP[i][1] ? 1 : 2; t = 0; draw(); d.showModal(); d.scrollTop = 0; };
 x.onclick = () => d.close();
 /* ===== TOKO: ganti alamat, jam, testimoni ===== */
 const ALAMAT = "Jalan Osaka Boulevard PIK 2, Kabupaten Tangerang, Banten, Indonesia", JAM = "Buka setiap hari, 07.00 - 21.00";
 al.textContent = ALAMAT; jm.textContent = JAM;
-map.href = "https://maps.app.goo.gl/r3oW1XtAGoe1Za6R7?g_st=ic" + encodeURIComponent(ALAMAT);
+map.href = "https://maps.app.goo.gl/r3oW1XtAGoe1Za6R7?g_st=ic";
 </script></body></html>
